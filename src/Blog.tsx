@@ -24,14 +24,14 @@ export default function Blog() {
   return <main className="editorial-page">
     <nav className="editorial-nav">
       <a href="/" className="brand"><span className="brand-mark"><BrainCircuit/></span><span>SVCORE AI<small>Ideas & product notes</small></span></a>
-      <div className="editorial-links"><a href="/">Home</a><a href="/founder">Founder</a><a href="/admin">Admin</a></div>
+      <div className="editorial-links"><a href="/">Home</a><a href="/founder">Founder</a><a href="/admin">Workspace setup</a></div>
     </nav>
     <article className="blog-article">
       <span className="eyebrow">DOCUMENT INTELLIGENCE · AI · TRUST</span>
       <h1>From Scattered Files to Trusted Answers: Building AI Around Your Own Knowledge</h1>
       <p className="blog-deck">A practical guide to document-powered AI for individuals, shops, professionals and organisations—covering retrieval, privacy, security, source transparency and responsible product design.</p>
       <div className="blog-meta">By Shivam Vishwakarma · SVCORE AI · Product and engineering perspective</div>
-      <div className="blog-hero-image"><img src="/blog-knowledge.jpg" alt="Documents and connected knowledge represented in a clean workspace" onError={e=>{e.currentTarget.style.display="none"}}/></div>
+
       <div className="blog-callout">The central principle: your workspace supplies the knowledge, AI helps you understand it, and you stay in control.</div>
       {sections.map(([heading,paragraph],i)=><section key={heading}><span className="blog-number">{String(i+1).padStart(2,"0")}</span><h2>{heading}</h2><p>{paragraph}</p></section>)}
       <p className="blog-disclaimer">This article describes product principles and planned capabilities. It is not a claim that every feature described is currently available in SVCORE AI. Always review the current product and privacy terms before uploading confidential information.</p>
