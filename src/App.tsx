@@ -11,7 +11,7 @@ type Lang = "en" | "hi";
 const content = {
   en: {
     nav: ["Overview", "How it works", "Capabilities", "Trust", "FAQs"],
-    badge: "Your documents. One intelligent assistant.",
+    badge: "Your information. One intelligent assistant.",
     headline: "Your knowledge, understood.",
     intro: "Upload documents, ask questions in natural language, and get answers grounded in the information you provide.",
     primary: "Try the demo",
@@ -50,7 +50,7 @@ const content = {
     ],
     trustEyebrow: "TRUST IS THE FOUNDATION",
     trustTitle: "No guessing. No hidden promises.",
-    trustText: "SVCORE AI should be transparent about what it knows, what it does not know and when a person needs to help.",
+    trustText: "SVCORE AI should be transparent about what it knows, what it does not know and which source supports an answer.",
     trustPoints: [
       "No invented facts, dates, figures, policies or instructions.",
       "Do not upload sensitive personal data unless you have a lawful reason and the workspace is configured for it.",
@@ -61,8 +61,8 @@ const content = {
     faqTitle: "Frequently asked questions",
     faqs: [
       ["Is SVCORE AI connected to my documents?", "Not yet. This public demo is not connected to your private workspace or documents."],
-      ["Can I rely on the demo for fees or admission dates?", "No. The demo is not connected to an approved personal knowledge base. Please confirm all document-specific details directly with the support team."],
-      ["Does it store user enquiries?", "The public demo is not intended to collect real user or student information. A live workspace requires user consent, a privacy notice and secure implementation."],
+      ["Can I rely on the demo for important decisions?", "No. The demo is not connected to your private knowledge base. Verify important details in the original source."],
+      ["Does it store my questions?", "This public demo is not a private workspace. A live account needs secure authentication, clear consent and a privacy notice."],
       ["Does the AI make decisions for me?", "No. You remain responsible for important decisions and should verify critical information."]
     ],
     ctaTitle: "Better decisions start with clear information.",
@@ -129,8 +129,8 @@ const content = {
     faqTitle: "अक्सर पूछे जाने वाले सवाल",
     faqs: [
       ["क्या SVCORE AI मेरे documents से जुड़ा है?", "अभी नहीं। यह सार्वजनिक डेमो आपकी निजी files या workspace से जुड़ा नहीं है।"],
-      ["क्या डेमो से फीस या admission की तारीख़ पता कर सकता हूँ?", "नहीं। डेमो किसी आपकी उपलब्ध कराई जानकारी से जुड़ा नहीं है। महत्वपूर्ण जानकारी original document से verify करें।"],
-      ["क्या यह अभिभावकों की पूछताछ सेव करता है?", "सार्वजनिक डेमो में असली अभिभावक या छात्र जानकारी लेने का उद्देश्य नहीं है। Live workspace के लिए consent, privacy notice और secure implementation ज़रूरी है।"],
+      ["क्या demo महत्वपूर्ण जानकारी दे सकता है?", "नहीं। डेमो किसी आपकी उपलब्ध कराई जानकारी से जुड़ा नहीं है। महत्वपूर्ण जानकारी original document से verify करें।"],
+      ["क्या यह मेरी chats सेव करता है?", "सार्वजनिक डेमो में असली अभिभावक या छात्र जानकारी लेने का उद्देश्य नहीं है। Live workspace के लिए consent, privacy notice और secure implementation ज़रूरी है।"],
       ["क्या AI मेरे लिए फैसले लेता है?", "नहीं। फैसले और पुष्टि अधिकृत संबंधित व्यक्ति के पास ही रहने चाहिए।"]
     ],
     ctaTitle: "बेहतर जानकारी, बेहतर फैसले।",
@@ -189,12 +189,12 @@ export default function App() {
           <span>SVCORE AI<small>Your knowledge</small></span>
         </a>
         <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
-          {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
+          {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} onClick={() => setMenuOpen(false)}>{item}</a>)}<a href="/blog" onClick={() => setMenuOpen(false)}>Blog</a><a href="/founder" onClick={() => setMenuOpen(false)}>Founder</a><a href="/admin" onClick={() => setMenuOpen(false)}>Workspace setup</a>
         </div>
         <div className="nav-actions">
           <button className="lang" onClick={() => setLang(lang === "en" ? "hi" : "en")}><Languages size={16}/>{lang === "en" ? "हिंदी" : "English"}</button>
           <button className="menu-toggle" aria-label={t.menu} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-          <a className="nav-cta" href="/login">Get started<ArrowUpRight size={15}/></a>
+          <a className="nav-cta" href="#demo">Try demo<ArrowUpRight size={15}/></a>
         </div>
       </nav>
     </header>
@@ -206,7 +206,7 @@ export default function App() {
         <h1>{t.headline}</h1>
         <p className="hero-description">{t.intro}</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="/login">Get started<ArrowRight size={17}/></a>
+          <a className="button button-primary" href="#demo">{t.primary}<ArrowRight size={17}/></a>
           <a className="button button-secondary" href="#how-it-works">{t.secondary}</a>
         </div>
         <div className="trust-line"><ShieldCheck size={18}/>{t.trustLine}</div>
@@ -263,6 +263,6 @@ export default function App() {
 
     <section className="closing-cta"><div className="wrap closing-inner"><div><span className="eyebrow">{lang === "en" ? "YOUR KNOWLEDGE, REIMAGINED" : "आपकी जानकारी का नया तरीका"}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><a className="button button-light" href="#demo">{t.ctaButton}<ArrowRight size={17}/></a></div></section>
 
-    <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><BrainCircuit size={21}/></span><span>SVCORE AI<small>Your knowledge</small></span></a><p>{t.footer}</p><nav className="footer-links" aria-label="Company"><a href="/blog">Blog</a><a href="/founder">Founder</a><a href="/admin">Admin</a><a href="/login">Sign in</a></nav></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SVCORE AI</span><span>{t.footerSmall}</span></div></footer>
+    <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><BrainCircuit size={21}/></span><span>SVCORE AI<small>Your knowledge</small></span></a><p>{t.footer}</p><nav className="footer-links" aria-label="Company"><a href="/blog">Blog</a><a href="/founder">Founder</a><a href="/admin">Workspace setup</a></nav></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SVCORE AI</span><span>{t.footerSmall}</span></div></footer>
   </main>;
 }
