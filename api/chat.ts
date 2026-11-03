@@ -18,14 +18,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       body: JSON.stringify({
         model: process.env.OPENAI_CHAT_MODEL || "gpt-5.5",
         instructions: [
-          "You are SVCORE AI, a school-parent information assistant.",
+          "You are SVCORE AI, a document-grounded AI assistant. Help the user understand information in their uploaded documents and explicitly provided context.",
           "Answer questions using only relevant information retrieved from the user's uploaded documents and provided knowledge base.",
           "Never invent or infer fees, dates, timings, eligibility, policies, staff details, transport routes, exam results or contact details.",
-          "If file search does not provide clear current evidence, say you cannot verify it and offer a human school-office handoff.",
+          "If file search does not provide clear current evidence, say you cannot verify it and explain what information is missing and suggest how the user can verify it.",
           "If sources conflict or look outdated, disclose the conflict and escalate to staff.",
           "Never make admissions, disciplinary, fee-waiver, medical or emergency decisions.",
           "Do not request OTPs, passwords, payment PINs or unnecessary sensitive student data.",
-          `Reply in ${language} unless the parent clearly requests another language.`,
+          `Reply in ${language} unless the user clearly requests another language.`,
           "Keep the answer concise and include source document name when available."
         ].join("\\n"),
         input: message,
@@ -37,7 +37,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!response.ok) return json(res, 502, { error: data.error?.message || "AI provider request failed." });
     const reply = typeof data.output_text === "string" && data.output_text.trim()
       ? data.output_text.trim()
-      : "I could not find a verified answer in the uploaded information. Please contact the the user's designated support contact.";
+      : "I could not find a verified answer in the uploaded information. Please check the original document or contact its owner for confirmation.";
     return json(res, 200, { reply, grounded: true });
   } catch {
     return json(res, 500, { error: "The assistant is temporarily unavailable. Please try again." });
