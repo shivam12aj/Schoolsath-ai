@@ -43,7 +43,7 @@ const content = {
     capTitle: "Useful tools. Human decisions.",
     capText: "The product is planned in practical stages so that privacy, reliability and user control come before automation.",
     capabilities: [
-      ["Parent information assistant", "Ask questions about your uploaded documents and workspace knowledge."],
+      ["Personal knowledge assistant", "Ask questions about your uploaded documents and workspace knowledge."],
       ["Enquiry workflow", "A structured way to organise requests and route them to the right person, when enabled."],
       ["Staff review workspace", "A planned dashboard for reviewing, assigning and tracking enquiries."],
       ["Voice-ready direction", "A future option for Hindi and English voice input with a visible transcript."]
@@ -62,14 +62,14 @@ const content = {
     faqs: [
       ["Is SVCORE AI connected to my documents?", "Not yet. This public demo is not connected to your private workspace or documents."],
       ["Can I rely on the demo for fees or admission dates?", "No. The demo is not connected to an approved personal knowledge base. Please confirm all document-specific details directly with the support team."],
-      ["Does it store user enquiries?", "The public demo is not intended to collect real user or student information. A live enquiry workflow requires your documents approval, a privacy notice and secure implementation."],
+      ["Does it store user enquiries?", "The public demo is not intended to collect real user or student information. A live workspace requires user consent, a privacy notice and secure implementation."],
       ["Does the AI make decisions for me?", "No. You remain responsible for important decisions and should verify critical information."]
     ],
     ctaTitle: "Better communication starts with clarity.",
     ctaText: "Explore the demo and see how a verified, human-led AI support assistant could work.",
     ctaButton: "Back to the demo",
     footer: "Independent product prototype. Features shown as planned are not necessarily live.",
-    footerSmall: "Prototype experience · No live your documents data",
+    footerSmall: "Prototype experience · No live private workspace data",
     typing: "Thinking…",
     fallback: "This is a demonstration only. I don’t have verified document-specific information. Please confirm this with the support team.",
     note: "For your safety, never share OTPs, passwords, payment PINs or sensitive documents.",
@@ -244,7 +244,7 @@ export default function App() {
     </section>
 
     <section className="demo-section" id="demo"><div className="wrap demo-layout">
-      <div className="demo-copy"><span className="eyebrow">{lang === "en" ? "TRY THE EXPERIENCE" : "अनुभव आज़माएँ"}</span><h2>{lang === "en" ? "A small demo of a more helpful first conversation." : "बेहतर पहली बातचीत का एक छोटा डेमो।"}</h2><p>{lang === "en" ? "Try a sample question. The assistant will clearly explain when it does not have verified uploaded information." : "उदाहरण सवाल पूछें। सत्यापित स्कूल जानकारी न होने पर सहायक साफ़ बताएगा।"}</p><div className="demo-assurances"><span><ShieldCheck size={17}/> No made-up your documents facts</span><span><LockKeyhole size={17}/> No real student data</span></div></div>
+      <div className="demo-copy"><span className="eyebrow">{lang === "en" ? "TRY THE EXPERIENCE" : "अनुभव आज़माएँ"}</span><h2>{lang === "en" ? "A small demo of a more helpful first conversation." : "बेहतर पहली बातचीत का एक छोटा डेमो।"}</h2><p>{lang === "en" ? "Try a sample question. The assistant will clearly explain when it does not have verified uploaded information." : "उदाहरण सवाल पूछें। सत्यापित स्कूल जानकारी न होने पर सहायक साफ़ बताएगा।"}</p><div className="demo-assurances"><span><ShieldCheck size={17}/> No made-up facts</span><span><LockKeyhole size={17}/> Do not share private data</span></div></div>
       <div className="chat-card">
         <div className="chat-head"><div className="bot-avatar"><Bot size={21}/></div><div className="chat-heading"><strong>{t.chatTitle}</strong><span><i/> {t.chatSub}</span></div><span className="secure"><ShieldCheck size={16}/></span></div>
         <div className="chat-body" aria-live="polite">{messages.map((m, i) => <div className={`message-row ${m.role}`} key={i}>{m.role === "assistant" && <div className="mini-avatar"><Bot size={15}/></div>}<div className="bubble">{m.text}</div>{m.role === "user" && <div className="mini-avatar user-avatar"><UserRound size={15}/></div>}</div>)}{busy && <div className="typing">{t.typing}</div>}</div>
@@ -261,7 +261,7 @@ export default function App() {
 
     <section className="section wrap faq-section" id="faqs"><div className="section-heading"><span className="eyebrow">{t.faqEyebrow}</span><h2>{t.faqTitle}</h2></div><div className="faq-list">{t.faqs.map((f, i) => <article className={`faq-item ${openFaq === i ? "active" : ""}`} key={f[0]}><button onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}><span>{f[0]}</span><ChevronDown size={19}/></button>{openFaq === i && <p>{f[1]}</p>}</article>)}</div></section>
 
-    <section className="closing-cta"><div className="wrap closing-inner"><div><span className="eyebrow">{lang === "en" ? "SCHOOL COMMUNICATION, REIMAGINED" : "स्कूल संवाद का नया तरीका"}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><a className="button button-light" href="#demo">{t.ctaButton}<ArrowRight size={17}/></a></div></section>
+    <section className="closing-cta"><div className="wrap closing-inner"><div><span className="eyebrow">{lang === "en" ? "YOUR KNOWLEDGE, REIMAGINED" : "आपकी जानकारी का नया तरीका"}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><a className="button button-light" href="#demo">{t.ctaButton}<ArrowRight size={17}/></a></div></section>
 
     <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><GraduationCap size={21}/></span><span>SVCORE AI<span className="brand-ai">AI</span><small>Your knowledge</small></span></a><p>{t.footer}</p></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SVCORE AI</span><span>{t.footerSmall}</span></div></footer>
   </main>;
