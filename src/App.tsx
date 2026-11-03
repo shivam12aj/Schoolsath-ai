@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   ArrowRight, ArrowUpRight, Bot, Check, CheckCircle2, ChevronDown,
-  GraduationCap, Languages, LockKeyhole, Menu, MessageCircle, ShieldCheck,
+  BrainCircuit, Languages, LockKeyhole, Menu, MessageCircle, ShieldCheck,
   Sparkles, UserRound, X
 } from "lucide-react";
 
@@ -13,7 +13,7 @@ const content = {
     nav: ["Overview", "How it works", "Capabilities", "Trust", "FAQs"],
     badge: "Your documents. One intelligent assistant.",
     headline: "Your knowledge, understood.",
-    intro: "A simple place for users to ask questions, find verified information and know when a support team member should step in.",
+    intro: "Upload documents, ask questions in natural language, and get answers grounded in the information you provide.",
     primary: "Try the demo",
     secondary: "Explore how it works",
     prototype: "Document-powered AI · Built around your knowledge",
@@ -25,18 +25,18 @@ const content = {
     quickTitle: "TRY A SAMPLE QUESTION",
     quick: ["What can I ask about my documents?", "How do I find a specific detail in a file?", "I need to speak to a person"],
     aboutEyebrow: "A BETTER FIRST STEP",
-    aboutTitle: "Help users find the next right step.",
-    aboutText: "Your important information is often scattered across PDFs, documents, spreadsheets and notes. SVCORE AI is being developed to make that knowledge easier to search and understand, while keeping you in control.",
+    aboutTitle: "Turn your documents into useful answers.",
+    aboutText: "Whether you run a business, manage a team, serve customers or organise personal knowledge, important information often lives in PDFs, Word files, spreadsheets, manuals and notes. SVCORE AI helps make that information easier to find and understand.",
     cards: [
-      ["Verified information", "Answers should come only from user-approved information. Unknown details are handed to a person."],
-      ["Comfortable language", "A bilingual experience designed for English and Hindi, with room to improve Hinglish support."],
-      ["Human hand-off", "When a question needs judgement or confirmation, the right next step is a support team member."]
+      ["Verified information", "Answers are grounded in your uploaded sources. Missing or conflicting details are clearly flagged."],
+      ["Comfortable language", "Ask naturally in English, Hindi or Hinglish. More languages can be added over time."],
+      ["Human hand-off", "When a question needs judgement or confirmation, the assistant explains the limitation and suggests the next step."]
     ],
     howEyebrow: "SIMPLE BY DESIGN",
     howTitle: "A clear path from question to answer.",
     steps: [
-      ["01", "Ask naturally", "A user asks a question in the language they are comfortable with."],
-      ["02", "Check trusted information", "The assistant looks for an answer in an approved personal knowledge base."],
+      ["01", "Ask naturally", "You ask a question in the language you are comfortable with."],
+      ["02", "Check trusted information", "The assistant searches your private knowledge base for relevant passages."],
       ["03", "Bring in a person", "If the answer is missing or uncertain, the assistant should say so and explain what information is needed."]
     ],
     capEyebrow: "BUILT FOR REAL-WORLD NEEDS",
@@ -53,7 +53,7 @@ const content = {
     trustText: "SVCORE AI should be transparent about what it knows, what it does not know and when a person needs to help.",
     trustPoints: [
       "No invented facts, dates, figures, policies or instructions.",
-      "No real user or student data in this public demo.",
+      "Do not upload sensitive personal data unless you have a lawful reason and the workspace is configured for it.",
       "No automated messages sent to users.",
       "No third-party affiliation or endorsement is claimed."
     ],
@@ -65,8 +65,8 @@ const content = {
       ["Does it store user enquiries?", "The public demo is not intended to collect real user or student information. A live workspace requires user consent, a privacy notice and secure implementation."],
       ["Does the AI make decisions for me?", "No. You remain responsible for important decisions and should verify critical information."]
     ],
-    ctaTitle: "Better communication starts with clarity.",
-    ctaText: "Explore the demo and see how a verified, human-led AI support assistant could work.",
+    ctaTitle: "Better decisions start with clear information.",
+    ctaText: "See how your documents can become searchable, understandable knowledge.",
     ctaButton: "Back to the demo",
     footer: "Independent product prototype. Features shown as planned are not necessarily live.",
     footerSmall: "Prototype experience · No live private workspace data",
@@ -93,25 +93,25 @@ const content = {
     quickTitle: "उदाहरण सवाल",
     quick: ["मैं अपने documents से क्या पूछ सकता हूँ?", "किसी file में खास जानकारी कैसे खोजूँ?", "मुझे किसी व्यक्ति से बात करनी है"],
     aboutEyebrow: "एक बेहतर शुरुआत",
-    aboutTitle: "अभिभावकों को अगला सही कदम बताएँ।",
-    aboutText: "जरूरी जानकारी अक्सर PDF, Word files, spreadsheets और notes में बिखरी होती है। SVCORE AI उस जानकारी को खोजना और समझना आसान बनाने के लिए बनाया जा रहा है, जबकि नियंत्रण आपके पास रहेगा।",
+    aboutTitle: "आपके documents से सही जानकारी खोजें।",
+    aboutText: "आपका business हो, team हो या personal work—जरूरी जानकारी अक्सर PDF, Word files, spreadsheets और notes में बिखरी होती है। SVCORE AI उस जानकारी को खोजना और समझना आसान बनाता है।",
     cards: [
-      ["सत्यापित जानकारी", "जवाब केवल स्कूल द्वारा स्वीकृत जानकारी से मिलने चाहिए। अनिश्चित सवाल स्टाफ तक जाएँगे।"],
-      ["अपनी सुविधाजनक भाषा", "अंग्रेज़ी और हिंदी के लिए द्विभाषी अनुभव, Hinglish सपोर्ट को आगे बेहतर किया जा सकता है।"],
-      ["मानवीय सहायता", "जहाँ पुष्टि या निर्णय की ज़रूरत हो, वहाँ स्कूल टीम का सदस्य मदद करेगा।"]
+      ["सत्यापित जानकारी", "जवाब आपके दिए गए documents पर आधारित होंगे। जानकारी न मिलने या टकराने पर AI साफ बताएगा।"],
+      ["अपनी सुविधाजनक भाषा", "English, Hindi और Hinglish में सवाल पूछें। आगे और भाषाएँ जोड़ी जा सकती हैं।"],
+      ["मानवीय सहायता", "जहाँ मानवीय निर्णय या पुष्टि चाहिए, वहाँ AI अपनी सीमा स्पष्ट करेगा।"]
     ],
     howEyebrow: "सरल तरीके से",
     howTitle: "सवाल से जवाब तक एक साफ़ रास्ता।",
     steps: [
-      ["01", "सवाल पूछें", "अभिभावक अपनी सुविधाजनक भाषा में सवाल पूछते हैं।"],
-      ["02", "विश्वसनीय जानकारी जाँचें", "सहायक आपकी उपलब्ध कराई जानकारी में जवाब खोजता है।"],
+      ["01", "सवाल पूछें", "आप अपनी सुविधाजनक भाषा में सवाल पूछते हैं।"],
+      ["02", "विश्वसनीय जानकारी जाँचें", "सहायक आपके निजी knowledge base में संबंधित जानकारी खोजता है।"],
       ["03", "स्टाफ से जोड़ें", "जवाब न मिलने या संदेह होने पर सवाल संबंधित व्यक्ति तक पहुँचता है।"]
     ],
     capEyebrow: "वास्तविक ज़रूरतों के लिए",
     capTitle: "काम के टूल। फैसले इंसानों के।",
     capText: "सुविधाएँ चरणों में बनाई जाएँगी ताकि automation से पहले privacy, भरोसे और user control को प्राथमिकता मिले।",
     capabilities: [
-      ["अभिभावक जानकारी सहायक", "आपके documents से जुड़े सवालों के लिए सरल chat अनुभव।"],
+      ["आपका document assistant", "आपके documents से जुड़े सवालों के लिए सरल chat अनुभव।"],
       ["पूछताछ प्रक्रिया", "अनुरोध दर्ज करने और अधिकृत टीम सदस्य तक पहुँचाने का व्यवस्थित तरीका।"],
       ["स्टाफ रिव्यू वर्कस्पेस", "पूछताछ देखने, सौंपने और ट्रैक करने के लिए प्रस्तावित डैशबोर्ड।"],
       ["भविष्य में वॉइस सुविधा", "हिंदी और अंग्रेज़ी वॉइस इनपुट तथा स्क्रीन पर transcript का भविष्य विकल्प।"]
@@ -129,12 +129,12 @@ const content = {
     faqTitle: "अक्सर पूछे जाने वाले सवाल",
     faqs: [
       ["क्या SVCORE AI मेरे documents से जुड़ा है?", "अभी नहीं। यह सार्वजनिक डेमो आपकी निजी files या workspace से जुड़ा नहीं है।"],
-      ["क्या डेमो से फीस या admission की तारीख़ पता कर सकता हूँ?", "नहीं। डेमो किसी आपकी उपलब्ध कराई जानकारी से जुड़ा नहीं है। स्कूल से जुड़ी सभी जानकारी स्कूल कार्यालय से पुष्टि करें।"],
-      ["क्या यह अभिभावकों की पूछताछ सेव करता है?", "सार्वजनिक डेमो में असली अभिभावक या छात्र जानकारी लेने का उद्देश्य नहीं है। लाइव enquiry के लिए स्कूल की मंज़ूरी, privacy notice और सुरक्षित implementation ज़रूरी है।"],
+      ["क्या डेमो से फीस या admission की तारीख़ पता कर सकता हूँ?", "नहीं। डेमो किसी आपकी उपलब्ध कराई जानकारी से जुड़ा नहीं है। महत्वपूर्ण जानकारी original document से verify करें।"],
+      ["क्या यह अभिभावकों की पूछताछ सेव करता है?", "सार्वजनिक डेमो में असली अभिभावक या छात्र जानकारी लेने का उद्देश्य नहीं है। Live workspace के लिए consent, privacy notice और secure implementation ज़रूरी है।"],
       ["क्या AI मेरे लिए फैसले लेता है?", "नहीं। फैसले और पुष्टि अधिकृत संबंधित व्यक्ति के पास ही रहने चाहिए।"]
     ],
-    ctaTitle: "बेहतर संवाद की शुरुआत स्पष्टता से।",
-    ctaText: "डेमो देखें और समझें कि सत्यापित जानकारी वाला मानवीय हेल्पडेस्क कैसे काम कर सकता है।",
+    ctaTitle: "बेहतर जानकारी, बेहतर फैसले।",
+    ctaText: "देखें कि आपके documents कैसे searchable और उपयोगी knowledge बन सकते हैं।",
     ctaButton: "डेमो पर वापस जाएँ",
     footer: "स्वतंत्र product prototype। दिखाई गई planned सुविधाएँ जरूरी नहीं कि live हों।",
     footerSmall: "प्रोटोटाइप अनुभव · स्कूल का लाइव डेटा नहीं",
@@ -185,8 +185,8 @@ export default function App() {
     <header className="site-header">
       <nav className="nav wrap" aria-label="Main navigation">
         <a className="brand" href="#overview" aria-label="SVCORE AI home">
-          <span className="brand-mark"><GraduationCap size={23}/></span>
-          <span>SVCORE AI<span className="brand-ai">AI</span><small>Your knowledge</small></span>
+          <span className="brand-mark"><BrainCircuit size={23}/></span>
+          <span>SVCORE AI<small>Your knowledge</small></span>
         </a>
         <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
           {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
@@ -194,7 +194,7 @@ export default function App() {
         <div className="nav-actions">
           <button className="lang" onClick={() => setLang(lang === "en" ? "hi" : "en")}><Languages size={16}/>{lang === "en" ? "हिंदी" : "English"}</button>
           <button className="menu-toggle" aria-label={t.menu} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-          <a className="nav-cta" href="#demo">{t.primary}<ArrowUpRight size={15}/></a>
+          <a className="nav-cta" href="/login">Get started<ArrowUpRight size={15}/></a>
         </div>
       </nav>
     </header>
@@ -206,7 +206,7 @@ export default function App() {
         <h1>{t.headline}</h1>
         <p className="hero-description">{t.intro}</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#demo">{t.primary}<ArrowRight size={17}/></a>
+          <a className="button button-primary" href="/login">Get started<ArrowRight size={17}/></a>
           <a className="button button-secondary" href="#how-it-works">{t.secondary}</a>
         </div>
         <div className="trust-line"><ShieldCheck size={18}/>{t.trustLine}</div>
@@ -215,11 +215,11 @@ export default function App() {
         <div className="visual-orbit orbit-one"/><div className="visual-orbit orbit-two"/>
         <div className="visual-glow"/>
         <div className="visual-card">
-          <div className="visual-top"><span className="visual-icon"><GraduationCap size={24}/></span><span className="visual-live">DEMO PREVIEW</span></div>
-          <div className="visual-title">A more useful document assistant.</div>
+          <div className="visual-top"><span className="visual-icon"><BrainCircuit size={24}/></span><span className="visual-live">DEMO PREVIEW</span></div>
+          <div className="visual-title">Your documents. Clear answers.</div>
           <div className="visual-line"><span/><span/></div>
           <div className="visual-chat"><span className="visual-dot"><Bot size={17}/></span><div><b>SVCORE AI</b><small>Here to guide, not guess.</small></div></div>
-          <div className="visual-chips"><i>Admissions</i><i>General questions</i><i>Human support</i></div>
+          <div className="visual-chips"><i>Business operations</i><i>General questions</i><i>Source references</i></div>
         </div>
         <div className="floating-note note-top"><ShieldCheck size={17}/> Verified-first approach</div>
         <div className="floating-note note-bottom"><Languages size={17}/> English + हिंदी</div>
@@ -263,6 +263,6 @@ export default function App() {
 
     <section className="closing-cta"><div className="wrap closing-inner"><div><span className="eyebrow">{lang === "en" ? "YOUR KNOWLEDGE, REIMAGINED" : "आपकी जानकारी का नया तरीका"}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><a className="button button-light" href="#demo">{t.ctaButton}<ArrowRight size={17}/></a></div></section>
 
-    <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><GraduationCap size={21}/></span><span>SVCORE AI<span className="brand-ai">AI</span><small>Your knowledge</small></span></a><p>{t.footer}</p></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SVCORE AI</span><span>{t.footerSmall}</span></div></footer>
+    <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><BrainCircuit size={21}/></span><span>SVCORE AI<small>Your knowledge</small></span></a><p>{t.footer}</p><nav className="footer-links" aria-label="Company"><a href="/blog">Blog</a><a href="/founder">Founder</a><a href="/admin">Admin</a><a href="/login">Sign in</a></nav></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SVCORE AI</span><span>{t.footerSmall}</span></div></footer>
   </main>;
 }
