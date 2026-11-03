@@ -6,6 +6,6 @@ import Founder from "./Founder";
 import Blog from "./Blog";
 import "./style.css";
 const path=window.location.pathname.replace(/\/$/,"")||"/";
-const isBlogHost=window.location.hostname==="blog.svcoreai.site";
+const isBlogHost=false;
 const Page=isBlogHost||path==="/blog"?Blog:path==="/admin"?Admin:path==="/founder"?Founder:App;
 ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><Page/></React.StrictMode>);
