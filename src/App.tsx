@@ -11,70 +11,70 @@ type Lang = "en" | "hi";
 const content = {
   en: {
     nav: ["Overview", "How it works", "Capabilities", "Trust", "FAQs"],
-    badge: "A thoughtful school communication prototype",
+    badge: "A thoughtful document-based support prototype",
     headline: "School communication, made clearer.",
-    intro: "A simple place for parents to ask questions, find verified information and know when a school team member should step in.",
+    intro: "A simple place for users to ask questions, find verified information and know when a support team member should step in.",
     primary: "Try the demo",
     secondary: "Explore how it works",
-    prototype: "Independent prototype · Not an official school channel",
+    prototype: "Independent prototype · Not an official your documents channel",
     trustLine: "Designed around clarity, verified information and human support.",
-    chatTitle: "Ask SchoolSathi",
+    chatTitle: "Ask SVCORE AI",
     chatSub: "Interactive demo · Sample responses only",
-    welcome: "Namaste! I’m SchoolSathi. I can demonstrate how a parent helpdesk could work. This demo is not connected to a school’s live information, so I will not guess school-specific details.",
+    welcome: "Namaste! I’m SVCORE AI. I can demonstrate how a AI support assistant could work. This demo is not connected to a your documents’s live information, so I will not guess document-specific details.",
     placeholder: "Ask a sample question…",
     quickTitle: "TRY A SAMPLE QUESTION",
-    quick: ["How can I ask about admission?", "Where can I confirm school fees?", "I need to speak to a person"],
+    quick: ["How can I ask about admission?", "Where can I confirm your documents fees?", "I need to speak to a person"],
     aboutEyebrow: "A BETTER FIRST STEP",
-    aboutTitle: "Help parents find the next right step.",
-    aboutText: "Parents should not have to search through scattered messages to know where to ask. SchoolSathi is designed to make routine questions easier while keeping school staff in control.",
+    aboutTitle: "Help users find the next right step.",
+    aboutText: "Parents should not have to search through scattered messages to know where to ask. SVCORE AI is designed to make routine questions easier while keeping your documents staff in control.",
     cards: [
-      ["Verified information", "Answers should come only from school-approved information. Unknown details are handed to a person."],
+      ["Verified information", "Answers should come only from user-approved information. Unknown details are handed to a person."],
       ["Comfortable language", "A bilingual experience designed for English and Hindi, with room to improve Hinglish support."],
-      ["Human hand-off", "When a question needs judgement or confirmation, the right next step is a school team member."]
+      ["Human hand-off", "When a question needs judgement or confirmation, the right next step is a support team member."]
     ],
     howEyebrow: "SIMPLE BY DESIGN",
     howTitle: "A clear path from question to answer.",
     steps: [
-      ["01", "Ask naturally", "A parent asks a question in the language they are comfortable with."],
-      ["02", "Check trusted information", "The assistant looks for an answer in an approved school knowledge base."],
-      ["03", "Bring in a person", "If the answer is missing or uncertain, the question is referred to school staff."]
+      ["01", "Ask naturally", "A user asks a question in the language they are comfortable with."],
+      ["02", "Check trusted information", "The assistant looks for an answer in an approved personal knowledge base."],
+      ["03", "Bring in a person", "If the answer is missing or uncertain, the question is referred to your documents staff."]
     ],
     capEyebrow: "BUILT FOR REAL-WORLD NEEDS",
     capTitle: "Useful tools. Human decisions.",
-    capText: "The product is planned in practical stages so that reliability and school approval come before automation.",
+    capText: "The product is planned in practical stages so that reliability and your documents approval come before automation.",
     capabilities: [
-      ["Parent information assistant", "A focused chat experience for routine school questions."],
+      ["Parent information assistant", "A focused chat experience for routine your documents questions."],
       ["Enquiry workflow", "A structured way to capture a request and route it to an authorized team member."],
       ["Staff review workspace", "A planned dashboard for reviewing, assigning and tracking enquiries."],
       ["Voice-ready direction", "A future option for Hindi and English voice input with a visible transcript."]
     ],
     trustEyebrow: "TRUST IS THE FOUNDATION",
     trustTitle: "No guessing. No hidden promises.",
-    trustText: "SchoolSathi should be transparent about what it knows, what it does not know and when a person needs to help.",
+    trustText: "SVCORE AI should be transuser about what it knows, what it does not know and when a person needs to help.",
     trustPoints: [
-      "No invented fees, timings, dates or school policies.",
-      "No real parent or student data in this public demo.",
-      "No automated messages sent to parents.",
-      "No school affiliation or endorsement is claimed."
+      "No invented fees, timings, dates or your documents policies.",
+      "No real user or student data in this public demo.",
+      "No automated messages sent to users.",
+      "No your documents affiliation or endorsement is claimed."
     ],
     faqEyebrow: "GOOD TO KNOW",
     faqTitle: "Frequently asked questions",
     faqs: [
-      ["Is SchoolSathi connected to a real school?", "No. This is an independent prototype for demonstration and discussion. It is not an official school channel or endorsed by a school."],
-      ["Can I rely on the demo for fees or admission dates?", "No. The demo is not connected to an approved school knowledge base. Please confirm all school-specific details directly with the school office."],
-      ["Does it store parent enquiries?", "The public demo is not intended to collect real parent or student information. A live enquiry workflow requires school approval, a privacy notice and secure implementation."],
-      ["Does the AI make school decisions?", "No. Decisions and confirmations must remain with authorized school staff."]
+      ["Is SVCORE AI connected to a real your documents?", "No. This is an independent prototype for demonstration and discussion. It is not an official your documents channel or endorsed by a your documents."],
+      ["Can I rely on the demo for fees or admission dates?", "No. The demo is not connected to an approved personal knowledge base. Please confirm all document-specific details directly with the support team."],
+      ["Does it store user enquiries?", "The public demo is not intended to collect real user or student information. A live enquiry workflow requires your documents approval, a privacy notice and secure implementation."],
+      ["Does the AI make your documents decisions?", "No. Decisions and confirmations must remain with authorized your documents staff."]
     ],
     ctaTitle: "Better communication starts with clarity.",
-    ctaText: "Explore the demo and see how a verified, human-led parent helpdesk could work.",
+    ctaText: "Explore the demo and see how a verified, human-led AI support assistant could work.",
     ctaButton: "Back to the demo",
     footer: "Independent prototype for discussion. Not affiliated with or approved by The Crescent School.",
-    footerSmall: "Prototype experience · No live school data",
+    footerSmall: "Prototype experience · No live your documents data",
     typing: "Thinking…",
-    fallback: "This is a demonstration only. I don’t have verified school-specific information. Please confirm this with the school office.",
+    fallback: "This is a demonstration only. I don’t have verified document-specific information. Please confirm this with the support team.",
     note: "For your safety, never share OTPs, passwords, payment PINs or sensitive documents.",
     you: "You",
-    assistant: "SchoolSathi",
+    assistant: "SVCORE AI",
     menu: "Open menu"
   },
   hi: {
@@ -86,15 +86,15 @@ const content = {
     secondary: "काम करने का तरीका",
     prototype: "स्वतंत्र प्रोटोटाइप · स्कूल का आधिकारिक चैनल नहीं",
     trustLine: "स्पष्टता, सत्यापित जानकारी और मानवीय सहायता पर आधारित।",
-    chatTitle: "SchoolSathi से पूछें",
+    chatTitle: "SVCORE AI से पूछें",
     chatSub: "इंटरैक्टिव डेमो · केवल उदाहरण वाले जवाब",
-    welcome: "नमस्ते! मैं SchoolSathi हूँ। मैं दिखा सकता हूँ कि अभिभावक हेल्पडेस्क कैसे काम कर सकता है। यह डेमो किसी स्कूल की लाइव जानकारी से जुड़ा नहीं है, इसलिए मैं स्कूल से जुड़ी जानकारी का अनुमान नहीं लगाऊँगा।",
+    welcome: "नमस्ते! मैं SVCORE AI हूँ। मैं दिखा सकता हूँ कि अभिभावक हेल्पडेस्क कैसे काम कर सकता है। यह डेमो किसी स्कूल की लाइव जानकारी से जुड़ा नहीं है, इसलिए मैं स्कूल से जुड़ी जानकारी का अनुमान नहीं लगाऊँगा।",
     placeholder: "उदाहरण के लिए सवाल पूछें…",
     quickTitle: "उदाहरण सवाल",
     quick: ["Admission के बारे में कैसे पूछें?", "स्कूल फीस कहाँ confirm करूँ?", "मुझे किसी व्यक्ति से बात करनी है"],
     aboutEyebrow: "एक बेहतर शुरुआत",
     aboutTitle: "अभिभावकों को अगला सही कदम बताएँ।",
-    aboutText: "अभिभावकों को यह समझने के लिए पुराने संदेशों में भटकना नहीं चाहिए कि सवाल कहाँ पूछें। SchoolSathi सामान्य सवाल आसान बनाने के लिए बनाया जा रहा है, जबकि नियंत्रण स्कूल स्टाफ के पास रहेगा।",
+    aboutText: "अभिभावकों को यह समझने के लिए पुराने संदेशों में भटकना नहीं चाहिए कि सवाल कहाँ पूछें। SVCORE AI सामान्य सवाल आसान बनाने के लिए बनाया जा रहा है, जबकि नियंत्रण स्कूल स्टाफ के पास रहेगा।",
     cards: [
       ["सत्यापित जानकारी", "जवाब केवल स्कूल द्वारा स्वीकृत जानकारी से मिलने चाहिए। अनिश्चित सवाल स्टाफ तक जाएँगे।"],
       ["अपनी सुविधाजनक भाषा", "अंग्रेज़ी और हिंदी के लिए द्विभाषी अनुभव, Hinglish सपोर्ट को आगे बेहतर किया जा सकता है।"],
@@ -118,7 +118,7 @@ const content = {
     ],
     trustEyebrow: "भरोसा सबसे ज़रूरी",
     trustTitle: "न अनुमान। न झूठे वादे।",
-    trustText: "SchoolSathi को साफ़ बताना चाहिए कि उसे क्या पता है, क्या नहीं और कब किसी व्यक्ति की मदद चाहिए।",
+    trustText: "SVCORE AI को साफ़ बताना चाहिए कि उसे क्या पता है, क्या नहीं और कब किसी व्यक्ति की मदद चाहिए।",
     trustPoints: [
       "फीस, समय, तारीख़ या स्कूल नियमों का अनुमान नहीं।",
       "इस सार्वजनिक डेमो में असली अभिभावक या छात्र डेटा नहीं।",
@@ -128,7 +128,7 @@ const content = {
     faqEyebrow: "जानना ज़रूरी है",
     faqTitle: "अक्सर पूछे जाने वाले सवाल",
     faqs: [
-      ["क्या SchoolSathi किसी असली स्कूल से जुड़ा है?", "नहीं। यह प्रदर्शन और चर्चा के लिए स्वतंत्र प्रोटोटाइप है। यह किसी स्कूल का आधिकारिक चैनल नहीं है और न ही किसी स्कूल द्वारा स्वीकृत है।"],
+      ["क्या SVCORE AI किसी असली स्कूल से जुड़ा है?", "नहीं। यह प्रदर्शन और चर्चा के लिए स्वतंत्र प्रोटोटाइप है। यह किसी स्कूल का आधिकारिक चैनल नहीं है और न ही किसी स्कूल द्वारा स्वीकृत है।"],
       ["क्या डेमो से फीस या admission की तारीख़ पता कर सकता हूँ?", "नहीं। डेमो किसी स्वीकृत स्कूल जानकारी से जुड़ा नहीं है। स्कूल से जुड़ी सभी जानकारी स्कूल कार्यालय से पुष्टि करें।"],
       ["क्या यह अभिभावकों की पूछताछ सेव करता है?", "सार्वजनिक डेमो में असली अभिभावक या छात्र जानकारी लेने का उद्देश्य नहीं है। लाइव enquiry के लिए स्कूल की मंज़ूरी, privacy notice और सुरक्षित implementation ज़रूरी है।"],
       ["क्या AI स्कूल के फैसले लेता है?", "नहीं। फैसले और पुष्टि अधिकृत स्कूल स्टाफ के पास ही रहने चाहिए।"]
@@ -142,7 +142,7 @@ const content = {
     fallback: "यह केवल एक प्रदर्शन है। मेरे पास स्कूल से जुड़ी सत्यापित जानकारी नहीं है। कृपया स्कूल कार्यालय से पुष्टि करें।",
     note: "सुरक्षा के लिए OTP, पासवर्ड, पेमेंट PIN या संवेदनशील दस्तावेज़ साझा न करें।",
     you: "आप",
-    assistant: "SchoolSathi",
+    assistant: "SVCORE AI",
     menu: "मेन्यू खोलें"
   }
 };
@@ -184,9 +184,9 @@ export default function App() {
   return <main>
     <header className="site-header">
       <nav className="nav wrap" aria-label="Main navigation">
-        <a className="brand" href="#overview" aria-label="SchoolSathi home">
+        <a className="brand" href="#overview" aria-label="SVCORE AI home">
           <span className="brand-mark"><GraduationCap size={23}/></span>
-          <span>SchoolSathi<span className="brand-ai">AI</span><small>Parent communication</small></span>
+          <span>SVCORE AI<span className="brand-ai">AI</span><small>Parent communication</small></span>
         </a>
         <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
           {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
@@ -211,14 +211,14 @@ export default function App() {
         </div>
         <div className="trust-line"><ShieldCheck size={18}/>{t.trustLine}</div>
       </div>
-      <div className="hero-visual" aria-label="SchoolSathi parent assistant preview">
+      <div className="hero-visual" aria-label="SVCORE AI user assistant preview">
         <div className="visual-orbit orbit-one"/><div className="visual-orbit orbit-two"/>
         <div className="visual-glow"/>
         <div className="visual-card">
           <div className="visual-top"><span className="visual-icon"><GraduationCap size={24}/></span><span className="visual-live">DEMO PREVIEW</span></div>
-          <div className="visual-title">A more helpful school helpdesk.</div>
+          <div className="visual-title">A more helpful your documents helpdesk.</div>
           <div className="visual-line"><span/><span/></div>
-          <div className="visual-chat"><span className="visual-dot"><Bot size={17}/></span><div><b>SchoolSathi AI</b><small>Here to guide, not guess.</small></div></div>
+          <div className="visual-chat"><span className="visual-dot"><Bot size={17}/></span><div><b>SVCORE AI AI</b><small>Here to guide, not guess.</small></div></div>
           <div className="visual-chips"><i>Admissions</i><i>General questions</i><i>Human support</i></div>
         </div>
         <div className="floating-note note-top"><ShieldCheck size={17}/> Verified-first approach</div>
@@ -244,7 +244,7 @@ export default function App() {
     </section>
 
     <section className="demo-section" id="demo"><div className="wrap demo-layout">
-      <div className="demo-copy"><span className="eyebrow">{lang === "en" ? "TRY THE EXPERIENCE" : "अनुभव आज़माएँ"}</span><h2>{lang === "en" ? "A small demo of a more helpful first conversation." : "बेहतर पहली बातचीत का एक छोटा डेमो।"}</h2><p>{lang === "en" ? "Try a sample question. The assistant will clearly explain when it does not have verified school information." : "उदाहरण सवाल पूछें। सत्यापित स्कूल जानकारी न होने पर सहायक साफ़ बताएगा।"}</p><div className="demo-assurances"><span><ShieldCheck size={17}/> No made-up school facts</span><span><LockKeyhole size={17}/> No real student data</span></div></div>
+      <div className="demo-copy"><span className="eyebrow">{lang === "en" ? "TRY THE EXPERIENCE" : "अनुभव आज़माएँ"}</span><h2>{lang === "en" ? "A small demo of a more helpful first conversation." : "बेहतर पहली बातचीत का एक छोटा डेमो।"}</h2><p>{lang === "en" ? "Try a sample question. The assistant will clearly explain when it does not have verified uploaded information." : "उदाहरण सवाल पूछें। सत्यापित स्कूल जानकारी न होने पर सहायक साफ़ बताएगा।"}</p><div className="demo-assurances"><span><ShieldCheck size={17}/> No made-up your documents facts</span><span><LockKeyhole size={17}/> No real student data</span></div></div>
       <div className="chat-card">
         <div className="chat-head"><div className="bot-avatar"><Bot size={21}/></div><div className="chat-heading"><strong>{t.chatTitle}</strong><span><i/> {t.chatSub}</span></div><span className="secure"><ShieldCheck size={16}/></span></div>
         <div className="chat-body" aria-live="polite">{messages.map((m, i) => <div className={`message-row ${m.role}`} key={i}>{m.role === "assistant" && <div className="mini-avatar"><Bot size={15}/></div>}<div className="bubble">{m.text}</div>{m.role === "user" && <div className="mini-avatar user-avatar"><UserRound size={15}/></div>}</div>)}{busy && <div className="typing">{t.typing}</div>}</div>
@@ -263,6 +263,6 @@ export default function App() {
 
     <section className="closing-cta"><div className="wrap closing-inner"><div><span className="eyebrow">{lang === "en" ? "SCHOOL COMMUNICATION, REIMAGINED" : "स्कूल संवाद का नया तरीका"}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><a className="button button-light" href="#demo">{t.ctaButton}<ArrowRight size={17}/></a></div></section>
 
-    <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><GraduationCap size={21}/></span><span>SchoolSathi<span className="brand-ai">AI</span><small>Parent communication</small></span></a><p>{t.footer}</p></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SchoolSathi AI</span><span>{t.footerSmall}</span></div></footer>
+    <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><GraduationCap size={21}/></span><span>SVCORE AI<span className="brand-ai">AI</span><small>Parent communication</small></span></a><p>{t.footer}</p></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SVCORE AI AI</span><span>{t.footerSmall}</span></div></footer>
   </main>;
 }
