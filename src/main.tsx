@@ -1,8 +1,10 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import Admin from "./Admin";
+import Founder from "./Founder";
+import Blog from "./Blog";
 import "./style.css";
-
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode><App /></React.StrictMode>
-);
+const path=window.location.pathname.replace(/\/$/,"")||"/";
+const Page=path==="/admin"?Admin:path==="/founder"?Founder:path==="/blog"?Blog:App;
+ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><Page/></React.StrictMode>);
