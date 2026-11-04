@@ -30,7 +30,7 @@ const content = {
     cards: [
       ["Verified information", "Answers are grounded in your uploaded sources. Missing or conflicting details are clearly flagged."],
       ["Comfortable language", "Ask naturally in English, Hindi or Hinglish. More languages can be added over time."],
-      ["Human hand-off", "When a question needs judgement or confirmation, the assistant explains the limitation and suggests the next step."]
+      ["Source transparency", "The assistant should identify supporting files and explain when information is missing or conflicting."]
     ],
     howEyebrow: "SIMPLE BY DESIGN",
     howTitle: "A clear path from question to answer.",
@@ -98,7 +98,7 @@ const content = {
     cards: [
       ["सत्यापित जानकारी", "जवाब आपके दिए गए documents पर आधारित होंगे। जानकारी न मिलने या टकराने पर AI साफ बताएगा।"],
       ["अपनी सुविधाजनक भाषा", "English, Hindi और Hinglish में सवाल पूछें। आगे और भाषाएँ जोड़ी जा सकती हैं।"],
-      ["मानवीय सहायता", "जहाँ मानवीय निर्णय या पुष्टि चाहिए, वहाँ AI अपनी सीमा स्पष्ट करेगा।"]
+      ["स्रोत की स्पष्टता", "AI संबंधित files का आधार बताएगा और जानकारी न मिलने या टकराने पर साफ़ बताएगा।"]
     ],
     howEyebrow: "सरल तरीके से",
     howTitle: "सवाल से जवाब तक एक साफ़ रास्ता।",
