@@ -71,7 +71,7 @@ const content = {
     footer: "Independent product prototype. Features shown as planned are not necessarily live.",
     footerSmall: "Prototype experience · No live private workspace data",
     typing: "Thinking…",
-    fallback: "This is a demonstration only. I don’t have verified document-specific information. Please confirm this with the support team.",
+    fallback: "This is a public demo and is not connected to your private workspace. Please check the original source document for verified details.",
     note: "For your safety, never share OTPs, passwords, payment PINs or sensitive documents.",
     you: "You",
     assistant: "SVCORE AI",
@@ -130,16 +130,16 @@ const content = {
     faqs: [
       ["क्या SVCORE AI मेरे documents से जुड़ा है?", "अभी नहीं। यह सार्वजनिक डेमो आपकी निजी files या workspace से जुड़ा नहीं है।"],
       ["क्या demo महत्वपूर्ण जानकारी दे सकता है?", "नहीं। डेमो किसी आपकी उपलब्ध कराई जानकारी से जुड़ा नहीं है। महत्वपूर्ण जानकारी original document से verify करें।"],
-      ["क्या यह मेरी chats सेव करता है?", "सार्वजनिक डेमो में असली अभिभावक या छात्र जानकारी लेने का उद्देश्य नहीं है। Live workspace के लिए consent, privacy notice और secure implementation ज़रूरी है।"],
+      ["क्या मेरी निजी जानकारी इस demo में सुरक्षित है?", "यह सार्वजनिक demo निजी documents या account-specific workspace data से जुड़ा नहीं है। Private workspace उपलब्ध होने से पहले secure login, अलग-अलग account storage और access controls पूरे होने ज़रूरी हैं।"],
       ["क्या AI मेरे लिए फैसले लेता है?", "नहीं। फैसले और पुष्टि अधिकृत संबंधित व्यक्ति के पास ही रहने चाहिए।"]
     ],
     ctaTitle: "बेहतर जानकारी, बेहतर फैसले।",
     ctaText: "देखें कि आपके documents कैसे searchable और उपयोगी knowledge बन सकते हैं।",
     ctaButton: "डेमो पर वापस जाएँ",
     footer: "स्वतंत्र product prototype। दिखाई गई planned सुविधाएँ जरूरी नहीं कि live हों।",
-    footerSmall: "प्रोटोटाइप अनुभव · स्कूल का लाइव डेटा नहीं",
+    footerSmall: "प्रोटोटाइप अनुभव · निजी workspace अभी connect नहीं है",
     typing: "सोच रहा है…",
-    fallback: "यह केवल एक प्रदर्शन है। मेरे पास स्कूल से जुड़ी सत्यापित जानकारी नहीं है। कृपया स्कूल कार्यालय से पुष्टि करें।",
+    fallback: "यह केवल एक demo है। मेरे पास आपके निजी workspace के documents से सत्यापित जानकारी उपलब्ध नहीं है। कृपया मूल source document जाँचें।",
     note: "सुरक्षा के लिए OTP, पासवर्ड, पेमेंट PIN या संवेदनशील दस्तावेज़ साझा न करें।",
     you: "आप",
     assistant: "SVCORE AI",
@@ -189,7 +189,7 @@ export default function App() {
           <span>SVCORE AI<small>Your knowledge</small></span>
         </a>
         <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
-          {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} onClick={() => setMenuOpen(false)}>{item}</a>)}<a href="/blog" onClick={() => setMenuOpen(false)}>Blog</a><a href="/founder" onClick={() => setMenuOpen(false)}>Founder</a><a href="/admin" onClick={() => setMenuOpen(false)}>Workspace setup</a>
+          {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} onClick={() => setMenuOpen(false)}>{item}</a>)}<a href="/blog" onClick={() => setMenuOpen(false)}>Blog</a><a href="/founder" onClick={() => setMenuOpen(false)}>Founder</a><a href="/admin" onClick={() => setMenuOpen(false)}>Admin</a><a href="/login" onClick={() => setMenuOpen(false)}>Login</a>
         </div>
         <div className="nav-actions">
           <button className="lang" onClick={() => setLang(lang === "en" ? "hi" : "en")}><Languages size={16}/>{lang === "en" ? "हिंदी" : "English"}</button>
@@ -263,6 +263,6 @@ export default function App() {
 
     <section className="closing-cta"><div className="wrap closing-inner"><div><span className="eyebrow">{lang === "en" ? "YOUR KNOWLEDGE, REIMAGINED" : "आपकी जानकारी का नया तरीका"}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><a className="button button-light" href="#demo">{t.ctaButton}<ArrowRight size={17}/></a></div></section>
 
-    <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><BrainCircuit size={21}/></span><span>SVCORE AI<small>Your knowledge</small></span></a><p>{t.footer}</p><nav className="footer-links" aria-label="Company"><a href="/blog">Blog</a><a href="/founder">Founder</a><a href="/admin">Workspace setup</a></nav></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SVCORE AI</span><span>{t.footerSmall}</span></div></footer>
+    <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><BrainCircuit size={21}/></span><span>SVCORE AI<small>Your knowledge</small></span></a><p>{t.footer}</p><nav className="footer-links" aria-label="Company"><a href="/blog">Blog</a><a href="/founder">Founder</a><a href="/admin">Admin</a><a href="/login">Login</a></nav></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SVCORE AI</span><span>{t.footerSmall}</span></div></footer>
   </main>;
 }
