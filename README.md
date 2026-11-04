@@ -1,31 +1,30 @@
 # SVCORE AI
 
-A mobile-first, bilingual document-powered AI assistant prototype built with React, Vite and a Vercel serverless API.
+SVCORE AI is a document-powered AI workspace project for individuals, shops, professionals, teams and organisations.
 
-## Current scope
-- English / Hindi interface
-- Responsive chat-style parent helpdesk
-- Quick-question prompts
-- Vercel serverless endpoint at `/api/chat`
-- Fail-closed behavior: document-specific facts are not invented
+## Product direction
 
-## Run locally
-```bash
-npm install
-npm run dev
-```
+Each person or organisation should be able to create its own workspace, provide information it is authorised to use, and receive answers grounded in that workspace's documents. The product must not assume that every customer belongs to one industry or organisation type.
 
-## Deploy to Vercel
-Import this GitHub repository in Vercel. Framework preset: Vite. Build command: `npm run build`. Output directory: `dist`.
+Core product principles:
+- Account-specific workspaces and strict data isolation.
+- Answers grounded in the information provided by that workspace.
+- Clear source references and honest uncertainty when evidence is missing or conflicting.
+- Human control over consequential decisions.
+- Privacy, secure storage and access control before customer document uploads.
 
-The `api/chat.ts` file is a Vercel Function. No AI provider key is needed for the current safe placeholder behavior.
+## Current prototype status
 
-## Before a live production launch
-1. Obtain written permission to pilot the assistant and use the third-party name or branding.
-2. Collect and verify approved information: admissions, fee schedule, timings, classes, transport, documents, contact and escalation procedure.
-3. Add a reviewed knowledge base and configure an AI provider server-side. Never expose provider keys in browser code.
-4. Add secure enquiry storage, consent/privacy notice, retention rules and staff handoff.
-5. Test Hindi/English answers against an approved question set before sharing with users.
+The public UI and navigation are a product prototype. The Login page is a setup-status page; authentication is not connected. Customer document uploads and public retrieval from a shared knowledge base are intentionally paused until secure, account-specific workspaces are implemented and tested.
 
-## Important
-This is an independent prototype, not an official channel of any third party. Do not publish it as school-authorized until permission is obtained.
+Do not upload confidential or personal customer information to this prototype.
+
+## Local development
+
+1. Install dependencies with `npm install`.
+2. Start the dev server with `npm run dev`.
+3. Run the production build with `npm run build`.
+
+## Production readiness
+
+Before enabling real accounts or document uploads, implement and test authentication, tenant/workspace ownership, server-side authorisation, private storage, database access policies, document lifecycle management, data deletion/export and cross-account isolation tests.
