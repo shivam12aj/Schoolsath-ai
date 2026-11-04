@@ -8,9 +8,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const message = typeof req.body?.message === "string" ? req.body.message.trim() : "";
   const language = req.body?.language === "hi" ? "Hindi/Hinglish" : "English";
   if (!message || message.length > 1200) return json(res, 400, { error: "Enter a question under 1,200 characters." });
-  if (!process.env.OPENAI_API_KEY || !process.env.SVCORE_VECTOR_STORE_ID) {
-    return json(res, 503, { reply: "SVCORE AI is in setup mode. The personal knowledge base and AI API are not configured yet. I will not guess document-specific information.", setupRequired: true });
-  }
+  // Until authenticated, account-specific workspaces exist, never query a shared vector store.
+  // This prevents one customer's uploaded information from being exposed to another visitor.
+  return json(res, 503, {
+    reply: language === "Hindi/Hinglish"
+      ? "SVCORE AI ka private account workspace abhi setup nahi hua hai. Public demo aapke private documents se connected nahi hai. Kripya confidential files upload na karein."
+      : "Private, account-specific workspaces are not active yet. The public demo is not connected to your private documents. Please do not upload confidential files.",
+    setupRequired: true
+  });
   try {
     const response = await fetch("https://api.openai.com/v1/responses", {
       method: "POST",
