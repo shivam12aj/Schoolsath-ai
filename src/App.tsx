@@ -14,7 +14,7 @@ const content = {
     badge: "Your information. One intelligent assistant.",
     headline: "Your knowledge, understood.",
     intro: "Upload documents, ask questions in natural language, and get answers grounded in the information you provide.",
-    primary: "Try the demo",
+    primary: "Create your workspace",
     secondary: "Explore how it works",
     prototype: "Document-powered AI · Built around your knowledge",
     trustLine: "Designed around clarity, verified information and human support.",
@@ -82,7 +82,7 @@ const content = {
     badge: "आपके दस्तावेज़ों से समझदार AI सहायता",
     headline: "आपकी जानकारी, अब आसानी से समझें।",
     intro: "अपने दस्तावेज़ों में जानकारी खोजने, सवाल पूछने और सही अगला कदम समझने की एक सरल जगह।",
-    primary: "डेमो आज़माएँ",
+    primary: "अपना workspace बनाएँ",
     secondary: "काम करने का तरीका",
     prototype: "दस्तावेज़-आधारित AI · आपके नियंत्रण में",
     trustLine: "स्पष्टता, सत्यापित जानकारी और मानवीय सहायता पर आधारित।",
@@ -156,6 +156,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
   const t = content[lang];
 
   async function send(value = question) {
@@ -192,9 +193,10 @@ export default function App() {
           {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} onClick={() => setMenuOpen(false)}>{item}</a>)}<a href="/blog" onClick={() => setMenuOpen(false)}>Blog</a><a href="/founder" onClick={() => setMenuOpen(false)}>Founder</a><a href="/admin" onClick={() => setMenuOpen(false)}>Admin</a><a href="/login" onClick={() => setMenuOpen(false)}>Login</a>
         </div>
         <div className="nav-actions">
+          <a className="nav-signin" href="/login">Sign in</a>
           <button className="lang" onClick={() => setLang(lang === "en" ? "hi" : "en")}><Languages size={16}/>{lang === "en" ? "हिंदी" : "English"}</button>
           <button className="menu-toggle" aria-label={t.menu} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
-          <a className="nav-cta" href="#demo">Try demo<ArrowUpRight size={15}/></a>
+          <button className="nav-cta" onClick={() => setAccountOpen(true)}>Create workspace<ArrowUpRight size={15}/></button>
         </div>
       </nav>
     </header>
@@ -206,8 +208,9 @@ export default function App() {
         <h1>{t.headline}</h1>
         <p className="hero-description">{t.intro}</p>
         <div className="hero-actions">
-          <a className="button button-primary" href="#demo">{t.primary}<ArrowRight size={17}/></a>
-          <a className="button button-secondary" href="#how-it-works">{t.secondary}</a>
+          <button className="button button-primary" onClick={() => setAccountOpen(true)}>{t.primary}<ArrowRight size={17}/></button>
+          <a className="button button-secondary" href="#demo">Try the demo</a>
+          <a className="hero-how-link" href="#how-it-works">{t.secondary}</a>
         </div>
         <div className="trust-line"><ShieldCheck size={18}/>{t.trustLine}</div>
       </div>
@@ -225,6 +228,8 @@ export default function App() {
         <div className="floating-note note-bottom"><Languages size={17}/> English + हिंदी</div>
       </div>
     </section>
+
+    {accountOpen && <div className="account-overlay" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setAccountOpen(false); }}><section className="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title"><button className="account-close" onClick={() => setAccountOpen(false)} aria-label="Close"><X size={19}/></button><div className="account-modal-icon"><BrainCircuit size={25}/></div><span className="eyebrow">YOUR OWN AI WORKSPACE</span><h2 id="account-title">Your information. Your workspace.</h2><p>Create a dedicated space for your documents and get answers based on the information you provide. Sign-in is being prepared and is not active yet.</p><div className="account-modal-actions"><a className="button button-primary" href="/login">Continue to sign in<ArrowRight size={16}/></a><button className="button button-secondary" onClick={() => { setAccountOpen(false); document.getElementById("demo")?.scrollIntoView({behavior:"smooth"}); }}>Explore the demo</button></div><div className="account-modal-note"><ShieldCheck size={16}/> No password or OTP is collected until secure sign-in is enabled.</div></section></div>}
 
     <section className="trust-strip"><div className="wrap trust-strip-inner"><span><Check size={15}/> {t.trustPoints[0]}</span><span><Check size={15}/> {t.trustPoints[1]}</span><span><Check size={15}/> {t.trustPoints[2]}</span></div></section>
 
@@ -244,7 +249,7 @@ export default function App() {
     </section>
 
     <section className="demo-section" id="demo"><div className="wrap demo-layout">
-      <div className="demo-copy"><span className="eyebrow">{lang === "en" ? "TRY THE EXPERIENCE" : "अनुभव आज़माएँ"}</span><h2>{lang === "en" ? "A small demo of a more helpful first conversation." : "बेहतर पहली बातचीत का एक छोटा डेमो।"}</h2><p>{lang === "en" ? "Try a sample question. The assistant will clearly explain when it does not have verified uploaded information." : "उदाहरण सवाल पूछें। सत्यापित स्कूल जानकारी न होने पर सहायक साफ़ बताएगा।"}</p><div className="demo-assurances"><span><ShieldCheck size={17}/> No made-up facts</span><span><LockKeyhole size={17}/> Do not share private data</span></div></div>
+      <div className="demo-copy"><span className="eyebrow">{lang === "en" ? "TRY THE EXPERIENCE" : "अनुभव आज़माएँ"}</span><h2>{lang === "en" ? "A small demo of a more helpful first conversation." : "बेहतर पहली बातचीत का एक छोटा डेमो।"}</h2><p>{lang === "en" ? "Try a sample question. The assistant will clearly explain when it does not have verified uploaded information." : "उदाहरण सवाल पूछें। सत्यापित जानकारी न होने पर सहायक साफ़ बताएगा।"}</p><div className="demo-assurances"><span><ShieldCheck size={17}/> No made-up facts</span><span><LockKeyhole size={17}/> Do not share private data</span></div></div>
       <div className="chat-card">
         <div className="chat-head"><div className="bot-avatar"><Bot size={21}/></div><div className="chat-heading"><strong>{t.chatTitle}</strong><span><i/> {t.chatSub}</span></div><span className="secure"><ShieldCheck size={16}/></span></div>
         <div className="chat-body" aria-live="polite">{messages.map((m, i) => <div className={`message-row ${m.role}`} key={i}>{m.role === "assistant" && <div className="mini-avatar"><Bot size={15}/></div>}<div className="bubble">{m.text}</div>{m.role === "user" && <div className="mini-avatar user-avatar"><UserRound size={15}/></div>}</div>)}{busy && <div className="typing">{t.typing}</div>}</div>
@@ -261,7 +266,7 @@ export default function App() {
 
     <section className="section wrap faq-section" id="faqs"><div className="section-heading"><span className="eyebrow">{t.faqEyebrow}</span><h2>{t.faqTitle}</h2></div><div className="faq-list">{t.faqs.map((f, i) => <article className={`faq-item ${openFaq === i ? "active" : ""}`} key={f[0]}><button onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}><span>{f[0]}</span><ChevronDown size={19}/></button>{openFaq === i && <p>{f[1]}</p>}</article>)}</div></section>
 
-    <section className="closing-cta"><div className="wrap closing-inner"><div><span className="eyebrow">{lang === "en" ? "YOUR KNOWLEDGE, REIMAGINED" : "आपकी जानकारी का नया तरीका"}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><a className="button button-light" href="#demo">{t.ctaButton}<ArrowRight size={17}/></a></div></section>
+    <section className="closing-cta"><div className="wrap closing-inner"><div><span className="eyebrow">{lang === "en" ? "YOUR KNOWLEDGE, REIMAGINED" : "आपकी जानकारी का नया तरीका"}</span><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><button className="button button-light" onClick={() => setAccountOpen(true)}>Create your workspace<ArrowRight size={17}/></button></div></section>
 
     <footer className="footer"><div className="wrap footer-main"><a className="brand footer-brand" href="#overview"><span className="brand-mark"><BrainCircuit size={21}/></span><span>SVCORE AI<small>Your knowledge</small></span></a><p>{t.footer}</p><nav className="footer-links" aria-label="Company"><a href="/blog">Blog</a><a href="/founder">Founder</a><a href="/admin">Admin</a><a href="/login">Login</a></nav></div><div className="wrap footer-bottom"><span>© {new Date().getFullYear()} SVCORE AI</span><span>{t.footerSmall}</span></div></footer>
   </main>;
