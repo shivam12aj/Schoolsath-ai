@@ -24,7 +24,7 @@ export default function Blog() {
   return <main className="editorial-page">
     <nav className="editorial-nav">
       <a href="/" className="brand"><span className="brand-mark"><BrainCircuit/></span><span>SVCORE AI<small>Ideas & product notes</small></span></a>
-      <div className="editorial-links"><a href="/">Home</a><a href="/founder">Founder</a><a href="/admin">Workspace setup</a></div>
+      <div className="editorial-links"><a href="/">Home</a><a href="/founder">Founder</a><a href="/admin">Admin</a><a href="/login">Login</a></div>
     </nav>
     <article className="blog-article">
       <span className="eyebrow">DOCUMENT INTELLIGENCE · AI · TRUST</span>
