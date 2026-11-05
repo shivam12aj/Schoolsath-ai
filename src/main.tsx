@@ -8,6 +8,7 @@ import Login from "./Login";
 import Workspace from "./Workspace";
 import Instructions from "./Instructions";
 import "./style.css";
+import "./workspace.css";
 const path=window.location.pathname.replace(/\/$/,"")||"/";
 const isBlogHost=false;
 const Page=path==="/login"?Login:path==="/workspace"?Workspace:path==="/instructions"?Instructions:path==="/blog"?Blog:path==="/admin"?Admin:path==="/founder"?Founder:App;
