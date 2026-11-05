@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { supabase, isSupabaseConfigured } from "./lib/supabase";
-import { BrainCircuit, FileText, Upload, LogOut, BookOpen, Settings, ShieldCheck, LoaderCircle, Trash2 } from "lucide-react";
+import { BrainCircuit, FileText, Upload, LogOut, BookOpen, ShieldCheck, LoaderCircle, Trash2 } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 
 type Membership = { workspace_id:string; role:string; workspaces:{id:string;name:string}|null };
-type Doc = { id:string; file_name:string; file_size:number|null; processing_status:string; created_at:string; storage_path:string };\ntype Trial = { starts_at:string; ends_at:string; status:string };
+type Doc = { id:string; file_name:string; file_size:number|null; processing_status:string; created_at:string; storage_path:string };
+type Trial = { starts_at:string; ends_at:string; status:string };
 
 export default function Workspace() {
  const [user,setUser]=useState<User|null>(null),[members,setMembers]=useState<Membership[]>([]),[docs,setDocs]=useState<Doc[]>([]);
@@ -53,7 +54,8 @@ export default function Workspace() {
   if(de){setError(de.message);return;}
   setDocs(old=>old.filter(x=>x.id!==doc.id));setNotice("File deleted.");
  }
- async function startTrial(){if(!current||!user)return;setTrialBusy(true);setError("");const {data,error:e}=await supabase.from("workspace_trials").insert({workspace_id:current.workspace_id,started_by:user.id}).select("starts_at,ends_at,status").single();if(e)setError(e.message);else setTrial(data as Trial);setTrialBusy(false);}\n async function signOut(){await supabase.auth.signOut();window.location.assign("/login");}
+ async function startTrial(){if(!current||!user)return;setTrialBusy(true);setError("");const {data,error:e}=await supabase.from("workspace_trials").insert({workspace_id:current.workspace_id,started_by:user.id}).select("starts_at,ends_at,status").single();if(e)setError(e.message);else setTrial(data as Trial);setTrialBusy(false);}
+ async function signOut(){await supabase.auth.signOut();window.location.assign("/login");}
  const format=(n:number|null)=>n===null?"—":n<1024*1024?(n/1024).toFixed(0)+" KB":(n/1024/1024).toFixed(1)+" MB";
  return <main className="workspace-shell"><header className="workspace-nav"><a className="brand" href="/"><span className="brand-mark"><BrainCircuit/></span><span>SVCORE AI<small>Knowledge workspace</small></span></a><nav><a href="/instructions"><BookOpen size={15}/> Guide</a><a href="/services">Services</a><button onClick={signOut}><LogOut size={15}/> Sign out</button></nav></header>
  <div className="workspace-main"><div className="workspace-welcome"><div><span className="eyebrow">YOUR PRIVATE WORKSPACE</span><h1>Welcome{user?.user_metadata?.full_name?" back, "+String(user.user_metadata.full_name).split(" ")[0]:" back"}.</h1><p>{user?.email}</p></div><div className="workspace-secure"><ShieldCheck/> Private account</div></div>
