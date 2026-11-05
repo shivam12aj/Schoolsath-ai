@@ -189,7 +189,7 @@ export default function App() {
           <span>SVCORE AI<small>Your knowledge</small></span>
         </a>
         <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
-          {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} onClick={() => setMenuOpen(false)}>{item}</a>)}<a href="/blog" onClick={() => setMenuOpen(false)}>Blog</a><a href="/founder" onClick={() => setMenuOpen(false)}>Founder</a><a href="/admin" onClick={() => setMenuOpen(false)}>Admin</a><a href="/login" onClick={() => setMenuOpen(false)}>Login</a>
+          {t.nav.map((item, i) => <a key={item} href={`#${navIds[i]}`} onClick={() => setMenuOpen(false)}>{item}</a>)}<a href="/services" onClick={() => setMenuOpen(false)}>Services</a><a href="/instructions" onClick={() => setMenuOpen(false)}>Guide</a><a href="/blog" onClick={() => setMenuOpen(false)}>Blog</a><a href="/founder" onClick={() => setMenuOpen(false)}>Founder</a><a href="/admin" onClick={() => setMenuOpen(false)}>Admin</a><a href="/login" onClick={() => setMenuOpen(false)}>Login</a>
         </div>
         <div className="nav-actions">
           <button className="lang" onClick={() => setLang(lang === "en" ? "hi" : "en")}><Languages size={16}/>{lang === "en" ? "हिंदी" : "English"}</button>
