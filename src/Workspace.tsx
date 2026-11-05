@@ -4,12 +4,12 @@ import { BrainCircuit, FileText, Upload, LogOut, BookOpen, Settings, ShieldCheck
 import type { User } from "@supabase/supabase-js";
 
 type Membership = { workspace_id:string; role:string; workspaces:{id:string;name:string}|null };
-type Doc = { id:string; file_name:string; file_size:number|null; processing_status:string; created_at:string; storage_path:string };
+type Doc = { id:string; file_name:string; file_size:number|null; processing_status:string; created_at:string; storage_path:string };\ntype Trial = { starts_at:string; ends_at:string; status:string };
 
 export default function Workspace() {
  const [user,setUser]=useState<User|null>(null),[members,setMembers]=useState<Membership[]>([]),[docs,setDocs]=useState<Doc[]>([]);
  const [busy,setBusy]=useState(true),[uploading,setUploading]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
- const [file,setFile]=useState<File|null>(null),[workspaceName,setWorkspaceName]=useState("My workspace");
+ const [file,setFile]=useState<File|null>(null),[trial,setTrial]=useState<Trial|null>(null),[trialBusy,setTrialBusy]=useState(false);
  const current=members[0];
  async function load(){
   setBusy(true);setError("");
@@ -53,14 +53,14 @@ export default function Workspace() {
   if(de){setError(de.message);return;}
   setDocs(old=>old.filter(x=>x.id!==doc.id));setNotice("File deleted.");
  }
- async function signOut(){await supabase.auth.signOut();window.location.assign("/login");}
+ async function startTrial(){if(!current||!user)return;setTrialBusy(true);setError("");const {data,error:e}=await supabase.from("workspace_trials").insert({workspace_id:current.workspace_id,started_by:user.id}).select("starts_at,ends_at,status").single();if(e)setError(e.message);else setTrial(data as Trial);setTrialBusy(false);}\n async function signOut(){await supabase.auth.signOut();window.location.assign("/login");}
  const format=(n:number|null)=>n===null?"—":n<1024*1024?(n/1024).toFixed(0)+" KB":(n/1024/1024).toFixed(1)+" MB";
  return <main className="workspace-shell"><header className="workspace-nav"><a className="brand" href="/"><span className="brand-mark"><BrainCircuit/></span><span>SVCORE AI<small>Knowledge workspace</small></span></a><nav><a href="/instructions"><BookOpen size={15}/> Guide</a><a href="/services">Services</a><button onClick={signOut}><LogOut size={15}/> Sign out</button></nav></header>
  <div className="workspace-main"><div className="workspace-welcome"><div><span className="eyebrow">YOUR PRIVATE WORKSPACE</span><h1>Welcome{user?.user_metadata?.full_name?" back, "+String(user.user_metadata.full_name).split(" ")[0]:" back"}.</h1><p>{user?.email}</p></div><div className="workspace-secure"><ShieldCheck/> Private account</div></div>
  {error&&<div className="workspace-alert">{error}</div>}{notice&&<div className="workspace-notice">{notice}</div>}
  {busy?<div className="workspace-panel"><LoaderCircle className="spin"/> Loading your workspace…</div>:<>
  <div className="workspace-stats"><article><span>Workspace</span><strong>{current?.workspaces?.name??"Not available"}</strong></article><article><span>Your role</span><strong>{current?.role??"—"}</strong></article><article><span>Documents</span><strong>{docs.length}</strong></article></div>
- <section className="workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">KNOWLEDGE LIBRARY</span><h2>Your documents</h2><p>Upload files to your private workspace. Only workspace members with permission can access them.</p></div><FileText size={26}/></div>
+ <section className="workspace-panel workspace-trial"><div><span className="eyebrow">7-DAY STARTER TRIAL</span><h2>{trial?"Your trial is active":"Try SVCORE AI free"}</h2><p>{trial?("Trial ends "+new Date(trial.ends_at).toLocaleString()+". Plan limits and billing are not configured yet."): "Start a 7-day workspace trial. No payment is collected here. Full AI document search will become available after processing is enabled."}</p></div>{trial?<span className="trial-state">{trial.status}</span>:<button onClick={startTrial} disabled={trialBusy||!current}>{trialBusy?"Starting…":"Start free trial"}</button>}</section><section className="workspace-panel"><div className="workspace-panel-head"><div><span className="eyebrow">KNOWLEDGE LIBRARY</span><h2>Your documents</h2><p>Upload files to your private workspace. Only workspace members with permission can access them.</p></div><FileText size={26}/></div>
  <div className="workspace-upload"><label className="workspace-file"><Upload size={18}/><span>{file?file.name:"Choose a document"}</span><input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" onChange={e=>setFile(e.target.files?.[0]??null)}/></label><button onClick={upload} disabled={!file||uploading||!current}>{uploading?<LoaderCircle className="spin"/>:<Upload size={16}/>} {uploading?"Uploading…":"Upload file"}</button></div><small className="workspace-hint">PDF, DOC, DOCX, XLSX, CSV, TXT · Maximum 15 MB per file</small>
  <div className="workspace-docs">{docs.length?docs.map(d=><article key={d.id}><FileText/><div><strong>{d.file_name}</strong><small>{format(d.file_size)} · Added {new Date(d.created_at).toLocaleDateString()}</small></div><span className="doc-status">{d.processing_status==="ready"?"Ready":d.processing_status==="failed"?"Failed":"Stored"}</span><button aria-label={"Delete "+d.file_name} onClick={()=>remove(d)}><Trash2 size={16}/></button></article>):<div className="workspace-empty">No documents yet. Upload your first file to start building your knowledge library.</div>}</div>
  <div className="workspace-caution"><ShieldCheck size={18}/><span><strong>Transparent status:</strong> Secure file storage is connected. Document extraction, AI indexing and answers grounded in these uploads are not enabled yet. We will not pretend files are searchable until processing is verified.</span></div>
